@@ -48,15 +48,21 @@ Run `git status --short` and show the user what will be committed. If the workin
 
 ### 2. Create branch from the chosen source
 
-```bash
-# If source is not current HEAD, fetch first to ensure it's up to date.
-git fetch origin <source-branch>
+Always fast-forward the local source branch to its remote before branching off it. Otherwise the new branch starts behind `origin/<source-branch>` and the resulting MR will be missing recent commits.
 
-# Branch from the source.
-git checkout -b <new-branch-name> origin/<source-branch>
+```bash
+# Fetch and fast-forward the local source branch to origin.
+git fetch origin <source-branch>
+git checkout <source-branch>
+git merge --ff-only origin/<source-branch>
+
+# Branch from the now-updated source.
+git checkout -b <new-branch-name>
 ```
 
-If the user said "branch from current HEAD", skip the fetch and use:
+If `git merge --ff-only` fails (local source has diverged from origin), stop and ask the user how to proceed — do NOT force-reset their local branch.
+
+If the user said "branch from current HEAD", skip the fetch/fast-forward and use:
 
 ```bash
 git checkout -b <new-branch-name>
