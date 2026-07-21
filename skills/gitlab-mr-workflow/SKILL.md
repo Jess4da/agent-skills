@@ -81,7 +81,7 @@ git commit -m "<title>
 
 For the commit message:
 
-- **Title**: short imperative summary. Look at recent `git log --oneline -5` to match the project's emoji/prefix convention (e.g., `✨:`, `🐛:`, `:sparkles:`). If recent commits use a leading emoji like `✨:`, do the same.
+- **Title**: use the gitmoji pattern `<gitmoji>: <commit message>` where `<gitmoji>` is the emoji code (e.g., `:sparkles: add partner aggregation`, `:bug: fix null pointer on login`). The message part is a short imperative summary. Common gitmoji: `:sparkles:` (new feature), `:bug:` (bug fix), `:recycle:` (refactor), `:memo:` (docs), `:white_check_mark:` (tests), `:art:` (structure/format), `:zap:` (performance), `:fire:` (remove code), `:lipstick:` (UI/style), `:wrench:` (config), `:construction:` (WIP). Pick the gitmoji that best matches the primary change.
 - **Body**: bullet list of the substantive changes. Pull from the conversation context — what was actually built, not "various improvements". One bullet per significant change. Omit if changes are trivial.
 
 ### 4. Push with upstream tracking
